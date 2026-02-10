@@ -21,6 +21,12 @@ export default {
         time: 'Time',
         from: 'From',
         to: 'To',
+        quickRanges: {
+            day: '1 day',
+            threeDays: '3 days',
+            week: 'Week',
+            month: 'Month',
+        },
         squeezeSearchArea: 'Squeeze search area',
         binding: 'Binding',
         low: 'Low',

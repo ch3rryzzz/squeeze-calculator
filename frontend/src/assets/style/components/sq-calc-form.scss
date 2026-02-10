@@ -66,6 +66,16 @@
                         min-width: 66px;
                     }
                 }
+                .time-range-field {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+                .time-range-shortcuts {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
                 .is-tooltip {
                     .el-form-item__label {
                         padding: 0 32px 0 0;

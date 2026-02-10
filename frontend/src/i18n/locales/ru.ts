@@ -21,6 +21,12 @@ export default {
         time: 'Max время',
         from: 'От',
         to: 'До',
+        quickRanges: {
+            day: '1 день',
+            threeDays: '3 дня',
+            week: 'Неделя',
+            month: 'Месяц',
+        },
         squeezeSearchArea: 'Область поиска squeeze',
         binding: 'Привязка',
         low: 'Low',
