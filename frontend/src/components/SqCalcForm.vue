@@ -68,15 +68,28 @@
 
             <div class="block">
               <el-form-item :label="`${$t('main.time')}:`" prop="time">
-                <el-date-picker
-                  v-model="calcForm.time"
-                  type="datetimerange"
-                  range-separator="-"
-                  :start-placeholder="$t('main.from')"
-                  :end-placeholder="$t('main.to')"
-                  :default-value="[new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
-                    new Date(new Date().getFullYear(), new Date().getMonth(), 1)]"
-                />
+                <div class="time-range-field">
+                  <el-date-picker
+                    v-model="calcForm.time"
+                    type="datetimerange"
+                    range-separator="-"
+                    :start-placeholder="$t('main.from')"
+                    :end-placeholder="$t('main.to')"
+                    :default-value="[new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
+                      new Date(new Date().getFullYear(), new Date().getMonth(), 1)]"
+                  />
+
+                  <div class="time-range-shortcuts">
+                    <el-button
+                      v-for="shortcut in timeRangeShortcuts"
+                      :key="shortcut.key"
+                      size="small"
+                      @click="setTimeRange(shortcut.key)"
+                    >
+                      {{ $t(shortcut.label) }}
+                    </el-button>
+                  </div>
+                </div>
               </el-form-item>
             </div>
           </div>
@@ -670,6 +683,49 @@ export default class SqCalcForm extends mixins(BrowserLinks, TableData) {
   }
 
   loading = false;
+
+  timeRangeShortcuts = [
+    {
+      key: 'day',
+      label: 'main.quickRanges.day',
+    },
+    {
+      key: 'threeDays',
+      label: 'main.quickRanges.threeDays',
+    },
+    {
+      key: 'week',
+      label: 'main.quickRanges.week',
+    },
+    {
+      key: 'month',
+      label: 'main.quickRanges.month',
+    },
+  ];
+
+  setTimeRange(range: string) {
+    const endDate = new Date();
+    const startDate = new Date(endDate);
+
+    switch (range) {
+      case 'day':
+        startDate.setDate(startDate.getDate() - 1);
+        break;
+      case 'threeDays':
+        startDate.setDate(startDate.getDate() - 3);
+        break;
+      case 'week':
+        startDate.setDate(startDate.getDate() - 7);
+        break;
+      case 'month':
+        startDate.setMonth(startDate.getMonth() - 1);
+        break;
+      default:
+        break;
+    }
+
+    this.calcForm.time = [startDate, endDate];
+  }
 
   async submitForm(): Promise<void> {
     try {
